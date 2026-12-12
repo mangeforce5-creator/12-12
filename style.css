@@ -1,0 +1,750 @@
+:root {
+  --bg-burgundy: #280509;
+  --bg-burgundy-deep: #180204;
+  --bg-burgundy-glow: #460a11;
+
+  --env-crimson-bright: #670e18;
+  --env-crimson-mid: #530911;
+  --env-crimson-dark: #40060c;
+  --env-crimson-deep: #2b0307;
+
+  --gold-bright: #f7e6b7;
+  --gold-mid: #d7b165;
+  --gold-deep: #9c722d;
+
+  --cream-bg: #f1ece5;
+  --cream-soft: #ebe5dc;
+  --ink-dark: #201716;
+  --burgundy-heart: #53161e;
+
+  --env-w: min(86vw, 416px);
+  --env-h: min(56.5vw, 274px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-burgundy);
+}
+
+html.is-locked,
+body.is-locked {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-burgundy);
+  color: #f4e6c8;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(92, 16, 25, 0.55) 0%, rgba(40, 5, 9, 0.25) 48%, rgba(20, 2, 4, 0.85) 100%);
+  transition: opacity 0.8s ease;
+}
+
+.page-root {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* ================================
+   SECTION 1 & 2: HERO STAGE
+   ================================ */
+.hero-stage {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  padding: clamp(2.5rem, 5vh, 3.75rem) 1rem clamp(1.5rem, 4vh, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 3vh, 2rem);
+}
+
+.envelope-header {
+  text-align: center;
+  max-height: 160px;
+  overflow: visible;
+  transition:
+    opacity 0.55s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.7s ease;
+}
+
+body.is-opening .envelope-header,
+body.is-opened .envelope-header {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.95);
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gold-title {
+  margin: 0;
+  padding-bottom: 0.14em;
+  font-family: "Bodoni Moda", "Cinzel", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7.5vw, 4rem);
+  letter-spacing: 0.03em;
+  line-height: 1.32;
+  background: linear-gradient(
+    135deg,
+    #f9ebbf 0%,
+    #e5c378 32%,
+    #b7893d 62%,
+    #f2d896 86%,
+    #cf9f4e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 18px rgba(215, 177, 101, 0.22));
+  user-select: none;
+}
+
+/* ================================
+   ENVELOPE ASSEMBLY
+   ================================ */
+.envelope-assembly {
+  position: relative;
+  width: min(92vw, 470px);
+  height: var(--env-h);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transition: height 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Envelope Shell */
+.envelope-shell {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--env-w);
+  height: var(--env-h);
+  transform: translateX(-50%);
+  perspective: 1400px;
+  cursor: pointer;
+  outline: none;
+  border-radius: 5px;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease,
+    filter 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-shell:hover:not(.is-opening):not(.is-gone),
+.envelope-shell:focus-visible:not(.is-opening):not(.is-gone) {
+  transform: translateX(-50%) translateY(-4px) scale(1.012);
+}
+
+.envelope-shell:focus-visible .gold-seal {
+  filter: drop-shadow(0 0 18px rgba(247, 230, 183, 0.55));
+}
+
+.envelope-shell.is-descending {
+  transform: translateX(-50%) translateY(155px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-shell.is-gone {
+  display: none;
+}
+
+/* Shared envelope cardstock texture */
+.env-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: radial-gradient(rgba(255, 225, 225, 0.25) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: linear-gradient(155deg, #4b070e 0%, #370409 100%);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.72),
+    0 10px 24px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 200, 200, 0.08);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.env-interior {
+  position: absolute;
+  inset: 4px 6px 8px;
+  border-radius: 3px;
+  background: radial-gradient(circle at 50% 30%, #35050a 0%, #210205 100%);
+  box-shadow: inset 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Front Pocket Flaps */
+.env-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.env-flap-left,
+.env-flap-right,
+.env-flap-bottom {
+  position: absolute;
+  inset: 0;
+}
+
+.env-flap-left {
+  clip-path: polygon(0 0, 52% 53%, 0 100%);
+  background: linear-gradient(130deg, #5c0c14 0%, #44070d 72%, #3a050a 100%);
+}
+
+.env-flap-right {
+  clip-path: polygon(100% 0, 48% 53%, 100% 100%);
+  background: linear-gradient(230deg, #570a12 0%, #41060c 72%, #360409 100%);
+}
+
+.env-flap-bottom {
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  background: linear-gradient(to top, #4b080f 0%, #5c0c15 70%, #650e17 100%);
+  filter: drop-shadow(0 -3px 7px rgba(15, 1, 3, 0.55));
+}
+
+/* Subtle diagonal seam highlight like Image 1 */
+.env-flap-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%, 98.5% 100%, 50% 43.2%, 1.5% 100%);
+  background: rgba(255, 195, 200, 0.08);
+}
+
+/* 3D Hinged Top Flap */
+.env-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(15, 1, 3, 0.52));
+  transition: transform 0.78s cubic-bezier(0.38, 0.04, 0.24, 1);
+}
+
+.envelope-shell.is-opening .env-top-flap {
+  transform: rotateX(178deg);
+  filter: drop-shadow(0 -4px 10px rgba(15, 1, 3, 0.35));
+}
+
+.envelope-shell.flap-behind .env-top-flap {
+  z-index: 1;
+}
+
+.env-top-flap-outer,
+.env-top-flap-inner {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.env-top-flap-outer {
+  background: linear-gradient(180deg, #650e17 0%, #560a13 62%, #48070e 100%);
+}
+
+.env-top-flap-outer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%, 50% 98.5%, 98.5% 0, 1.5% 0, 50% 98.5%, 50% 100%);
+  background: rgba(255, 205, 210, 0.07);
+}
+
+.env-top-flap-inner {
+  transform: rotateX(180deg);
+  background: linear-gradient(0deg, #3c050b 0%, #2a0307 100%);
+}
+
+/* Golden Wax Seal (Image 1) */
+.gold-seal {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: clamp(64px, 16vw, 78px);
+  height: clamp(64px, 16vw, 78px);
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  pointer-events: none;
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+
+.gold-seal-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-shell:hover:not(.is-opening) .gold-seal {
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: drop-shadow(0 0 18px rgba(245, 213, 137, 0.48));
+}
+
+.envelope-shell.seal-released .gold-seal {
+  transform: translate(-50%, -68%) scale(1.18);
+  opacity: 0;
+}
+
+/* Sparkle particles when seal unseals */
+.sparkle-burst {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.sparkle-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5cd 0%, #e5bf70 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(247, 230, 183, 0.8);
+  animation: sparkleOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkleOut {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.2);
+  }
+}
+
+/* ================================
+   PARCHMENT LETTER CARD (Image 2)
+   ================================ */
+.letter-card {
+  position: relative;
+  width: min(88vw, 456px);
+  margin: 0 auto;
+  z-index: 3;
+  transform-origin: top center;
+
+  /* Closed tucked state inside envelope */
+  opacity: 0;
+  transform: translateY(115px) scale(0.81);
+  clip-path: inset(-58px 0 74% 0);
+  pointer-events: none;
+
+  transition:
+    transform 1.08s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.92s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.25s ease;
+}
+
+.letter-card.is-emerging {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  clip-path: inset(-58px 0 -24px 0);
+}
+
+.letter-card.is-settled {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  clip-path: none;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Glossy Burgundy Heart Wax Seal (Image 2) */
+.heart-wax-seal {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: clamp(92px, 24vw, 114px);
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.heart-seal-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Deckle-edged Paper Background */
+.parchment-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  filter: drop-shadow(0 28px 58px rgba(0, 0, 0, 0.62));
+  pointer-events: none;
+}
+
+.parchment-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Letter Typography */
+.letter-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4.1rem, 11vw, 5.1rem) clamp(1.5rem, 5.5vw, 2.5rem) clamp(2rem, 5.5vw, 2.75rem);
+  text-align: center;
+  color: var(--ink-dark);
+}
+
+.letter-heading {
+  display: inline-block;
+  margin: 0 0 clamp(0.95rem, 2.8vw, 1.35rem);
+  padding-bottom: 3px;
+  font-family: "Cinzel", "Bodoni Moda", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.32rem, 4vw, 1.68rem);
+  letter-spacing: 0.06em;
+  color: #191312;
+  border-bottom: 1.6px solid #1d1615;
+}
+
+.letter-body {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(0.98rem, 2.8vw, 1.15rem);
+  line-height: 1.48;
+  letter-spacing: 0.005em;
+  color: #211918;
+}
+
+/* Tap Hint & Scroll Cue */
+.tap-hint {
+  margin: 0.4rem 0 0;
+  max-height: 40px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(235, 206, 147, 0.72);
+  animation: gentlePulse 2.4s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.45s ease, margin 0.45s ease;
+  user-select: none;
+}
+
+body.is-opening .tap-hint,
+body.is-opened .tap-hint {
+  animation: none;
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: clamp(1.4rem, 4vh, 2.4rem);
+  text-decoration: none;
+  color: rgba(240, 214, 159, 0.85);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.7s ease, transform 0.7s ease, color 0.25s ease;
+}
+
+.scroll-cue.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-cue:hover {
+  color: #f9ebbf;
+}
+
+.scroll-cue-text {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.scroll-cue-arrow {
+  display: inline-flex;
+  animation: floatDown 1.9s ease-in-out infinite;
+}
+
+@keyframes floatDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ================================
+   SECTION 3: ROAD SECTION (Image 3)
+   ================================ */
+.road-section {
+  display: none;
+  position: relative;
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(241, 236, 229, 0) 0px,
+    rgba(72, 22, 27, 0.42) 48px,
+    rgba(166, 136, 129, 0.72) 100px,
+    rgba(232, 224, 214, 0.96) 142px,
+    var(--cream-bg) 172px,
+    var(--cream-bg) 100%
+  );
+  color: var(--ink-dark);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.road-section.is-revealed {
+  display: block;
+}
+
+.road-section.is-visible {
+  opacity: 1;
+}
+
+/* Smooth architectural spacer from dark burgundy to warm cream */
+.burgundy-to-cream-transition {
+  width: 100%;
+  height: clamp(118px, 17vh, 172px);
+}
+
+.road-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+.road-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 58px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 58px, #000 100%);
+}
+
+.road-layers path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.road-outer {
+  stroke: #262424;
+  stroke-width: 64;
+}
+
+.road-curb {
+  stroke: #f1ece5;
+  stroke-width: 58;
+}
+
+.road-asphalt {
+  stroke: #393737;
+  stroke-width: 52.5;
+}
+
+.road-dash {
+  stroke: #f4f1ec;
+  stroke-width: 3.4;
+  stroke-dasharray: 14 14;
+}
+
+/* Poem nestled in the upper-right bend of the road */
+.road-poem {
+  position: absolute;
+  top: 20.5%;
+  right: 7%;
+  width: 48%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.road-poem.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.road-poem p {
+  margin: 0;
+  font-family: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.38rem, 4.9vw, 1.95rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: #26181a;
+}
+
+/* Bottom Burgundy Heart (Image 3) */
+.bottom-heart-btn {
+  position: absolute;
+  bottom: 5.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(50px, 12vw, 62px);
+  height: clamp(48px, 11.5vw, 58px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bottom-heart-btn:hover {
+  transform: translateX(-50%) scale(1.12);
+}
+
+.bottom-heart-btn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.bottom-heart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.heart-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mini-heart {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  font-size: 1rem;
+  color: #6b131e;
+  user-select: none;
+  animation: floatMiniHeart 1.25s ease-out forwards;
+}
+
+@keyframes floatMiniHeart {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--hx)), var(--hy)) scale(1.2) rotate(var(--hr));
+  }
+}
+
+.replay-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid rgba(83, 22, 30, 0.2);
+  border-radius: 999px;
+  background: rgba(241, 236, 229, 0.82);
+  backdrop-filter: blur(4px);
+  color: rgba(58, 22, 27, 0.72);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(83, 22, 30, 0.1);
+  color: #3a1015;
+  border-color: rgba(83, 22, 30, 0.4);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}

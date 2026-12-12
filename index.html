@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="is-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 12/12</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 60'%3E%3Cpath d='M32 54C30 52 6 36 6 19 6 10 13 4 21 5c5 1 9 4 11 8 2-4 6-7 11-8 8-1 15 5 15 14 0 17-24 33-26 35z' fill='%2353161E'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Ambient subtle starlight / golden dust canvas -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <main id="page-root" class="page-root">
+    <!-- SECTION 1 & 2: ENVELOPE -> PARCHMENT LETTER -->
+    <section id="hero-stage" class="hero-stage" aria-label="12/12 Love Letter">
+      <header id="envelope-header" class="envelope-header">
+        <h1 class="gold-title">Happy 12/12</h1>
+      </header>
+
+      <div id="envelope-assembly" class="envelope-assembly">
+        <!-- Interactive Envelope Shell -->
+        <div
+          id="envelope-shell"
+          class="envelope-shell"
+          role="button"
+          tabindex="0"
+          aria-label="Open the Happy 12/12 envelope"
+          aria-expanded="false"
+        >
+          <!-- Back layer & dark interior lining -->
+          <div class="env-back">
+            <div class="env-paper-grain"></div>
+            <div class="env-interior"></div>
+          </div>
+
+          <!-- Front side & bottom folded flaps -->
+          <div class="env-front">
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+            <div class="env-paper-grain"></div>
+          </div>
+
+          <!-- 3D hinged top flap -->
+          <div id="env-top-flap" class="env-top-flap">
+            <div class="env-top-flap-outer">
+              <div class="env-paper-grain"></div>
+            </div>
+            <div class="env-top-flap-inner"></div>
+          </div>
+
+          <!-- Golden embossed heart wax seal (Image 1) -->
+          <div id="gold-seal" class="gold-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="gold-seal-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="goldWaxGrad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#FFF0B8" />
+                  <stop offset="28%" stop-color="#E4BF70" />
+                  <stop offset="68%" stop-color="#B68534" />
+                  <stop offset="100%" stop-color="#704D15" />
+                </radialGradient>
+                <radialGradient id="goldInnerBed" cx="56%" cy="60%" r="60%">
+                  <stop offset="0%" stop-color="#C99B45" />
+                  <stop offset="65%" stop-color="#9A6D22" />
+                  <stop offset="100%" stop-color="#6B4712" />
+                </radialGradient>
+                <linearGradient id="goldRimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF6D2" stop-opacity="0.92" />
+                  <stop offset="50%" stop-color="#D7AF60" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#5C3D0E" stop-opacity="0.7" />
+                </linearGradient>
+                <filter id="goldShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1A0205" flood-opacity="0.65" />
+                </filter>
+              </defs>
+
+              <!-- Organic melted wax silhouette -->
+              <path
+                d="M60 11 C74 10, 84 18, 93 25 C103 33, 108 45, 105 59 C103 70, 106 83, 97 93 C89 102, 77 104, 65 107 C51 110, 38 106, 28 97 C18 89, 13 77, 15 62 C17 50, 14 39, 23 28 C31 18, 45 12, 60 11 Z"
+                fill="url(#goldWaxGrad)"
+                filter="url(#goldShadow)"
+              />
+              <!-- Outer raised wax rim -->
+              <path
+                d="M60 15 C73 14, 82 21, 90 28 C99 35, 103 46, 100 59 C98 69, 101 81, 93 89 C86 98, 75 99, 64 102 C51 105, 40 101, 31 93 C22 86, 18 75, 20 62 C22 51, 19 41, 27 31 C34 22, 46 16, 60 15 Z"
+                fill="none"
+                stroke="url(#goldRimHighlight)"
+                stroke-width="2.5"
+              />
+              <!-- Recessed wax center stamp -->
+              <circle cx="60" cy="60" r="32" fill="url(#goldInnerBed)" />
+              <circle
+                cx="60"
+                cy="60"
+                r="31.5"
+                fill="none"
+                stroke="#FFF0B8"
+                stroke-opacity="0.35"
+                stroke-width="1.2"
+              />
+              <!-- Inner embossed heart -->
+              <path
+                d="M60 79 C58 77, 39 64, 39 50 C39 42, 46 37, 53 40 C57 42, 59 46, 60 49 C61 46, 64 42, 68 40 C75 37, 81 42, 81 50 C81 64, 62 77, 60 79 Z"
+                fill="none"
+                stroke="#4F330A"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                transform="translate(0, 1.5)"
+              />
+              <path
+                d="M60 79 C58 77, 39 64, 39 50 C39 42, 46 37, 53 40 C57 42, 59 46, 60 49 C61 46, 64 42, 68 40 C75 37, 81 42, 81 50 C81 64, 62 77, 60 79 Z"
+                fill="none"
+                stroke="#F5D589"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Subtle secondary inner heart accent like Image 1 -->
+              <path
+                d="M60 73 C58 71, 45 61, 45 51 C45 46, 49 43, 54 45 C57 46, 59 49, 60 51 C61 49, 63 46, 66 45 C71 43, 75 46, 75 51 C75 61, 62 71, 60 73 Z"
+                fill="none"
+                stroke="#FCEAB4"
+                stroke-opacity="0.5"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <!-- Sparkle burst container -->
+          <div id="sparkle-burst" class="sparkle-burst" aria-hidden="true"></div>
+        </div>
+
+        <!-- Parchment Letter (Image 2) -->
+        <article id="letter-card" class="letter-card" aria-hidden="true">
+          <!-- Glossy Burgundy Heart Wax Seal (Image 2) -->
+          <div class="heart-wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 150 140" class="heart-seal-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="crimsonWaxBody" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#A62835" />
+                  <stop offset="35%" stop-color="#760F1B" />
+                  <stop offset="75%" stop-color="#4A060E" />
+                  <stop offset="100%" stop-color="#290206" />
+                </radialGradient>
+                <radialGradient id="crimsonWaxInner" cx="55%" cy="55%" r="60%">
+                  <stop offset="0%" stop-color="#6B0C17" />
+                  <stop offset="70%" stop-color="#4B060D" />
+                  <stop offset="100%" stop-color="#310307" />
+                </radialGradient>
+                <linearGradient id="crimsonGloss" x1="15%" y1="5%" x2="80%" y2="85%">
+                  <stop offset="0%" stop-color="#FFC2C8" stop-opacity="0.65" />
+                  <stop offset="35%" stop-color="#C94B59" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#1E0104" stop-opacity="0.5" />
+                </linearGradient>
+                <filter id="crimsonDrop" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#170204" flood-opacity="0.55" />
+                </filter>
+              </defs>
+
+              <!-- Outer melted burgundy heart rim -->
+              <path
+                d="M75 126 C72 124, 15 90, 15 47 C15 24, 33 11, 52 14 C64 16, 71 23, 75 29 C79 23, 86 16, 98 14 C117 11, 135 24, 135 47 C135 90, 78 124, 75 126 Z"
+                fill="url(#crimsonWaxBody)"
+                filter="url(#crimsonDrop)"
+              />
+              <!-- Gloss rim highlight -->
+              <path
+                d="M75 119 C71 116, 21 85, 21 48 C21 29, 36 18, 52 20 C62 22, 70 28, 75 34 C80 28, 88 22, 98 20 C114 18, 129 29, 129 48 C129 85, 79 116, 75 119 Z"
+                fill="none"
+                stroke="url(#crimsonGloss)"
+                stroke-width="3.5"
+              />
+              <!-- Middle raised ridge -->
+              <path
+                d="M75 110 C71 107, 30 80, 30 49 C30 34, 42 26, 54 28 C63 29, 70 35, 75 41 C80 35, 87 29, 96 28 C108 26, 120 34, 120 49 C120 80, 79 107, 75 110 Z"
+                fill="url(#crimsonWaxInner)"
+                stroke="#8E1C28"
+                stroke-width="2"
+              />
+              <!-- Center recessed heart -->
+              <path
+                d="M75 95 C72 93, 44 74, 44 53 C44 43, 51 37, 60 39 C67 40, 72 45, 75 49 C78 45, 83 40, 90 39 C99 37, 106 43, 106 53 C106 74, 78 93, 75 95 Z"
+                fill="#5A0B14"
+                stroke="#9C2733"
+                stroke-opacity="0.45"
+                stroke-width="1.8"
+              />
+              <!-- Top left glossy reflection -->
+              <path
+                d="M32 42 C32 30, 41 22, 52 23"
+                fill="none"
+                stroke="#FFD7DB"
+                stroke-opacity="0.55"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M92 22 C103 21, 114 27, 118 37"
+                fill="none"
+                stroke="#FFD7DB"
+                stroke-opacity="0.35"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <!-- Deckle-edged organic parchment SVG background (behind sharp text) -->
+          <div class="parchment-bg" aria-hidden="true">
+            <svg
+              viewBox="0 0 460 590"
+              preserveAspectRatio="none"
+              class="parchment-svg"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <filter id="deckleEdge" x="-8%" y="-8%" width="116%" height="116%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.038"
+                    numOctaves="4"
+                    seed="7"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="10"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                </filter>
+                <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.65"
+                    numOctaves="3"
+                    seed="12"
+                    result="grain"
+                  />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0.72
+                            0 0 0 0 0.68
+                            0 0 0 0 0.62
+                            0 0 0 0.14 0"
+                  />
+                </filter>
+                <radialGradient id="parchmentTone" cx="50%" cy="46%" r="65%">
+                  <stop offset="0%" stop-color="#F1EDE4" />
+                  <stop offset="72%" stop-color="#E7E1D5" />
+                  <stop offset="100%" stop-color="#D4CCB9" />
+                </radialGradient>
+              </defs>
+              <rect
+                x="14"
+                y="14"
+                width="432"
+                height="562"
+                rx="18"
+                ry="18"
+                fill="url(#parchmentTone)"
+                filter="url(#deckleEdge)"
+              />
+              <rect
+                x="16"
+                y="16"
+                width="428"
+                height="558"
+                rx="16"
+                ry="16"
+                fill="transparent"
+                filter="url(#paperGrain)"
+              />
+            </svg>
+          </div>
+
+          <!-- Letter Copy -->
+          <div class="letter-content">
+            <h2 class="letter-heading">HAPPY 12/12</h2>
+            <p class="letter-body">
+              لو قعدت أوصفلك قد إيه بحبك الكلام هيخلص ومش هيوفي جزء صغير من اللي بحسه ناحيتك. انتي مش مجرد شخص دخل حياتي بالصدفة انتي العوض الجميل اللي جه في وقته عشان ينور كل حاجة. معاك عرفت إن الراحة هي انتي بتكلم معاكي بنسى كل تعبي. قلبي اختارك إنت بالذات من وسط كل الناس وكل يوم بيعدي بتأكد إن اختياري ده كان اكتر قرار صح اخدته في حياتي و بحبك في هدوءك وفي عصبيتك في فرحك وفي زعلك وبحب كل لحظة بتجمعنا سوا أتمنى نفضل دايما مع بعض ونعدي سوا كل حاجة صعبة ونعيش كل اللحظات الحلوة اللي لسه جاية لأن حياتي ملهاش معنى غير وانتي فيها
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <p id="tap-hint" class="tap-hint">Tap the seal to open</p>
+
+      <a id="scroll-cue" class="scroll-cue" href="#road-section" aria-label="Scroll down to continue">
+        <span class="scroll-cue-text">Scroll down</span>
+        <span class="scroll-cue-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- SECTION 3: EXPANDED SCROLLABLE ROAD SECTION (Image 3) -->
+    <section id="road-section" class="road-section" aria-label="Lost in your eyes">
+      <div class="burgundy-to-cream-transition" aria-hidden="true"></div>
+
+      <div class="road-canvas">
+        <svg
+          id="road-svg"
+          viewBox="0 0 460 800"
+          class="road-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-labelledby="road-poem-title"
+        >
+          <title id="road-poem-title">Do you have a map? Because I keep getting lost in your eyes.</title>
+
+          <!-- Winding S-curve Road matching Image 3 -->
+          <g class="road-layers">
+            <!-- Outer dark edge -->
+            <path
+              class="road-outer"
+              d="M 434 -36 C 398 55, 338 112, 268 86 C 198 59, 92 18, 66 128 C 42 228, 78 350, 176 396 C 254 432, 406 412, 406 484 C 406 556, 325 560, 240 558 C 155 556, 52 562, 46 638 C 40 710, 86 778, 118 836"
+            />
+            <!-- Crisp cream shoulder lines -->
+            <path
+              class="road-curb"
+              d="M 434 -36 C 398 55, 338 112, 268 86 C 198 59, 92 18, 66 128 C 42 228, 78 350, 176 396 C 254 432, 406 412, 406 484 C 406 556, 325 560, 240 558 C 155 556, 52 562, 46 638 C 40 710, 86 778, 118 836"
+            />
+            <!-- Dark asphalt lane bed -->
+            <path
+              class="road-asphalt"
+              d="M 434 -36 C 398 55, 338 112, 268 86 C 198 59, 92 18, 66 128 C 42 228, 78 350, 176 396 C 254 432, 406 412, 406 484 C 406 556, 325 560, 240 558 C 155 556, 52 562, 46 638 C 40 710, 86 778, 118 836"
+            />
+            <!-- Dashed white centerline -->
+            <path
+              id="road-center-dash"
+              class="road-dash"
+              d="M 434 -36 C 398 55, 338 112, 268 86 C 198 59, 92 18, 66 128 C 42 228, 78 350, 176 396 C 254 432, 406 412, 406 484 C 406 556, 325 560, 240 558 C 155 556, 52 562, 46 638 C 40 710, 86 778, 118 836"
+            />
+          </g>
+        </svg>
+
+        <!-- Poem nestled in the upper-right bend of the road (Image 3) -->
+        <div id="road-poem" class="road-poem">
+          <p>
+            Do you have<br />
+            a map?<br />
+            Because I<br />
+            keep getting<br />
+            lost in your<br />
+            eyes.
+          </p>
+        </div>
+
+        <!-- Solid burgundy heart at the bottom (Image 3) -->
+        <button
+          id="bottom-heart-btn"
+          class="bottom-heart-btn"
+          type="button"
+          aria-label="Send love hearts"
+          title="Happy 12/12"
+        >
+          <svg viewBox="0 0 64 60" class="bottom-heart-svg" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M32 54 C30 52, 6 36, 6 19 C6 10, 13 4, 21 5 C26 6, 30 9, 32 13 C34 9, 38 6, 43 5 C51 4, 58 10, 58 19 C58 36, 34 52, 32 54 Z"
+              fill="#53161E"
+            />
+          </svg>
+          <span id="heart-particles" class="heart-particles" aria-hidden="true"></span>
+        </button>
+
+        <button id="replay-btn" class="replay-btn" type="button" aria-label="Close and replay envelope">
+          Replay
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
